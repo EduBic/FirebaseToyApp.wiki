@@ -4,7 +4,7 @@ We will see how to extract UI elements and operation from activity and put them 
 ## Start
 We start with this activity:
 
-```java
+´´´java
 public class MainActivity extends AppCompatActivity implements IRepository.RepositoryListener {
 
     public static final int RC_SIGN_IN = 1;
@@ -95,7 +95,6 @@ We need to extract:
 Create a new class that extends android.support.v4.App.Fragment:
 
 ´´´java
-
 public class ChatFragment extends Fragment {
 
 	public ChatFragment() { }
@@ -104,7 +103,6 @@ public class ChatFragment extends Fragment {
         return new ChatFragment();
     }
 }
-
 ```
 
 ### Extract Fields
@@ -112,39 +110,32 @@ public class ChatFragment extends Fragment {
 Now we copy and paste the fields of UI from MainActivity to ChatFragment
 
 ´´´java
-
     private ListView mMessageListView;
     private ProgressBar mProgressBar;
     private ImageButton mPhotoPickerButton;
     private EditText mMessageEditText;
     private Button mSendButton;
-
 ```
 
 ok, now it's the turn of the repository reference, we add also the setRepository() for inject it from an external class:
 
 ´´´java
-
     private IRepository mRepository;
 	
 	public void setRepository(@NonNull IRepository repo) {
         this.mRepository = repo;
     }
-
 ```
 
 then we do the same thing with the Adapter:
 
 ´´´java
-
     private MessageAdapter mMessageAdapter;
-
 ```
 
 Now we can update the code into the methods of Fragment:
 
 ´´´java
-	
 	@Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -166,7 +157,6 @@ Now we can update the code into the methods of Fragment:
         super.onResume();
         mRepository.attachAuthStateListener();
     }
-
 ```
 
 **N.B.** We need to have into MessageAdapter getView method the following code:
@@ -181,20 +171,17 @@ convertView = inflater.inflate(R.layout.item_message, parent, false)
 We can create the View of Fragment but first we create chat_frag layout (copy and paste from main_activity layout) and update the xml for the activity. main.activity.xml becomes:
 
 ´´´xml
-
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/content_frag"
         android:layout_width="match_parent"
 android:layout_height="match_parent" />
-
 ```
 
 In ChatFragment override the onCreateView() method and put into all the code for init UI that it is into onCreate() of MainActivity (also the listeners attach to UI elements):
 
 ´´´java
-
 @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
@@ -250,13 +237,11 @@ In ChatFragment override the onCreateView() method and put into all the code for
 
         return root;
     }
-
 ```
 
 Override onActivityResult and copy static fields from MainActivity (replece "this" into the method with getActivity, and "MainActivity." for static field):
 
 ´´´java
-
 	public static final int RC_SIGN_IN = 1;
     private static final int RC_PHOTO_PICKER = 2;
 
@@ -277,14 +262,12 @@ Override onActivityResult and copy static fields from MainActivity (replece "thi
             mRepository.pushImage(selectImageUrl);
         }
     }
-	
 ```
 
 
 ### Extract the menu
 
 ´´´java
-
 	@Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         inflater.inflate(R.menu.main_menu, menu);
@@ -301,12 +284,11 @@ Override onActivityResult and copy static fields from MainActivity (replece "thi
                 return super.onOptionsItemSelected(item);
         }
     }
-
-```
+´´´
 
 Finally implements the RepositoryListener interface:
 
-´´´java
+```java
 	// Callbacks from Repository
     @Override
     public void clearAllMessage() {
